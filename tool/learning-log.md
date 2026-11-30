@@ -45,15 +45,50 @@
 
     let fingerY = hands[0].index_finger_tip.y;
     ```
-### 11/16/2026
+### 11/23/2026
 
 * **Important Camera Note:** Make sure when changing the size of the camrea you change both `video.size()` and `createCanvas()` to the same value or there will be weird stretching on the camera
 * https://docs.ml5js.org/#/welcome/next-steps
-    *
+    * [Image Classifier (classify videos)](https://docs.ml5js.org/#/reference/image-classifier)
+        * `imageClassifier("MobileNet")` allows for a database to be used to try and figure out what is being show in an image
+            * **Setup:** 
+                ```js
+                let img; // stores the image
 
+                classifier = await ml5.imageClassifier("MobileNet");     
+                // Also use "await" to load the image before the "draw()"" function begins.
+                img = await loadImage("images/bird.png");
 
+                //...
 
+                createCanvas(900, 600); // width, height
+                ```
+                * You can only load the image if you have the file for it
+            * **Getting Results:**
+                ```js
+                // Callback function for when classification has finished
+                function gotResult(results) {
+                    console.log(results); // The results are in an array ordered by confidence
 
+                    // display on canvas
+                    fill(255);
+                    stroke(0);
+                    textSize(18);
+
+                    // get what it belives the image is and how confident in it
+                    label = "Label: " + results[0].label;
+                    confidence = "Confidence: " + nf(results[0].confidence, 0, 2);
+                }
+                ```
+            * `classifier.classify(img, gotResult);`: Used to display the results; put in `setup` function
+        * **Video Classifying**:
+            * **Get Results;**
+                ```js
+                // classifys the video
+                function classifyVideo() {
+                    classifier.classify(video, gotResult);
+                }
+                ```
 
 
 
