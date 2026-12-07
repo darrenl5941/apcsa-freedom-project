@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <!-- Required meta tags -->
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" />
+        <!-- <link href="style.css" rel="stylesheet" type="text/css" /> -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js"></script> <!-- p5.js -->
+        <script src="https://cdn.jsdelivr.net/npm/p5.sound@0.4.1/dist/p5.sound.min.js"></script> <!-- p5.sound -->
+        <script src="https://unpkg.com/ml5@1/dist/ml5.js"></script> <!-- ml5.js -->
+        <style>
+            /* CSS */
+            
+        </style>
+        
+        <title>Title</title>
+    </head>
+    <body>
+        <!-- HTML -->
+        
+        
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- <script src="script.js"></script> -->
+        <script>
+            // JS
+
+            // global variables
+            let video; // for the camera / webcam
+            let bodyPose; // Define a variable to store the BodyPose model
+            let poses = []; // Define a variable "poses" to store the detected poses as an array
+            let connections = []; // holds the connections
+            
+            // Use async so setup can await loading.
+            async function setup() {
+                createCanvas(900, 600);
+
+                // Capture webcam video, then resize and hide the video element
+                video = createCapture(VIDEO);
+                video.size(900, 600);
+                video.hide();
+
+                bodyPose = await ml5.bodyPose();
+                connections = bodyPose.getSkeleton();
+                bodyPose.detectStart(video, gotPoses); // Start detecting poses from the webcam video
+            }
+
+            function draw() {
+                background(255);
+                image(video, 0, 0);
+
+                for (let i = 0; i < poses.length; i++) {
+                    let pose = poses[i];
+                    // Iterate through the "connections" array to draw lines between keypoints.
+                    for (let j = 0; j < connections.length; j++) {
+                        let pointAIndex = connections[j][0];
+                        let pointBIndex = connections[j][1];
+                        let pointA = pose.keypoints[pointAIndex];
+                        let pointB = pose.keypoints[pointBIndex];
+                        // Only draw a line if both points have a 'confidence' greater than '0.1'.
+                        if (pointA.confidence > 0.1 && pointB.confidence > 0.1) {
+                            stroke(255, 0, 0);
+                            strokeWeight(2);
+                            line(pointA.x, pointA.y, pointB.x, pointB.y);
+                        }
+                    }
+                }
+
+                // Loop through the "poses" array to fetch each detected pose
+                for (let i = 0; i < poses.length; i++) {
+                    let pose = poses[i];
+                    // Iterate through all the keypoints of the current pose
+                    for (let j = 0; j < pose.keypoints.length; j++) {
+                    let keypoint = pose.keypoints[j];
+                        //  draw a circle only if the keypoint's confidence is greater than 0.1
+                        if (keypoint.confidence > 0.1) { 
+                            fill(0, 255, 0);
+                            noStroke();
+                            circle(keypoint.x, keypoint.y, 10);
+                        }
+                    }
+                }
+            }
+
+            // Callback function for when bodyPose outputs data
+            function gotPoses(results) {
+                poses = results; // Save the output to the poses variable
+            }
+
+            
+            
+        </script>
+    </body>
+</html>

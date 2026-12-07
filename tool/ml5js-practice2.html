@@ -49,7 +49,7 @@
                 classifier = await ml5.imageClassifier("MobileNet");
                 classifyVideo();
 
-                createCanvas(900, 600); // width, height
+                createCanvas(1280, 720); // width, height
             }
 
             // classifys the video
@@ -59,7 +59,7 @@
 
             // Callback function for when classification has finished
             function gotResult(results) {
-                console.log(results); // The results are in an array ordered by confidence
+                // console.log(results); // The results are in an array ordered by confidence;
 
                 // display on canvas
                 fill(255);
@@ -79,7 +79,7 @@
             // }     
 
             function draw() {
-                background(640);
+                background(255);
                 
                 image(video, 0, 0); // Draw the webcam video on the canvas
 
@@ -106,8 +106,7 @@
                 //     }
                 // }
 
-                classifier.classify(img, gotResult);
-                image(img, 0, 0, width, height);
+                classifier.classify(video, gotResult);
                 text(label, 10, 360);
                 text(confidence, 10, 380);
             }

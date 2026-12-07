@@ -90,6 +90,62 @@
                 }
                 ```
 
+### 11/30/2026
+
+* **Important Note:** for camera display be careful of ratio, either do 4:3 or 16/9 (900, 600)
+* [ml5.js BodyPose](https://docs.ml5js.org/#/reference/bodypose)
+    * Used to estimate poses for single or multiple people in the frame in images or live/recorded videos
+    * Two different models
+        * **MoveNet:** 17 keypoints, optimized for speed
+            * default model
+        * **BlazePose:** 33 keypoints, optimized for precision
+            * Extra points mostly on face & hands (unnessecary)
+    * `poses = [];`: array to store the detected poses as an array
+        * `connections = [];`: holds the connections.
+    * Callback function for when bodyPose outputs data:
+        ```js
+        function gotPoses(results) {
+            poses = results; // Save the output to the poses variable
+        }
+        ```
+    * Drawing keypoints on pose:
+        ```js
+        for (let i = 0; i < poses.length; i++) {
+            let pose = poses[i];
+            // Iterate through all the keypoints of the current pose
+            for (let j = 0; j < pose.keypoints.length; j++) {
+            let keypoint = pose.keypoints[j];
+                //  draw a circle only if the keypoint's confidence is greater than 0.1
+                if (keypoint.confidence > 0.1) { 
+                    fill(0, 255, 0);
+                    noStroke();
+                    circle(keypoint.x, keypoint.y, 10);
+                }
+            }
+        }
+        ```
+        * Draw lines connecting keypoints (put before keypoints in code so it is drawn below):
+            ```js
+            for (let i = 0; i < poses.length; i++) {
+                let pose = poses[i];
+                // Iterate through the "connections" array to draw lines between keypoints.
+                for (let j = 0; j < connections.length; j++) {
+                    let pointAIndex = connections[j][0];
+                    let pointBIndex = connections[j][1];
+                    let pointA = pose.keypoints[pointAIndex];
+                    let pointB = pose.keypoints[pointBIndex];
+                    // Only draw a line if both points have a 'confidence' greater than '0.1'.
+                    if (pointA.confidence > 0.1 && pointB.confidence > 0.1) {
+                        stroke(255, 0, 0);
+                        strokeWeight(2);
+                        line(pointA.x, pointA.y, pointB.x, pointB.y);
+                    }
+                }
+            }
+            ```
+    * `ml5.bodyPose()`: method used to load bodyPose model and store it in a variable
+        * model options and callback are optional inputs
+        * ex: `let bodypose = ml5.bodyPose(model, options, callback);`
 
 
 
