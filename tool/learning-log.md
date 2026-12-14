@@ -147,6 +147,56 @@
         * model options and callback are optional inputs
         * ex: `let bodypose = ml5.bodyPose(model, options, callback);`
 
+### 12/7/2026
+* **When testing if it doesn't work reload the page a few times** (some things don't always load properly)
+* `function preload()`: runs before setup function in `p5.js`, allows you to make sure things load before setup runs
+    * **Always use this when specific things need to load** (prevents bugs)
+    * Do NOT use with `await` in the `setup` function or it doesn't always work
+    * example:
+    ```js
+    // p5.js automatically waits for preload() to finish before running setup()
+    function preload() {
+    handPose = ml5.handPose();
+    }
+    ```
+* [ml5.js BodyPose](https://docs.ml5js.org/#/reference/bodypose)
+    * `bodyPose = ml5.bodyPose("BlazePose");`: swaps to `BlazePose` model.
+    * Getting BodyPose Results:
+        * `poses` cointains all detected people
+            * `poses[0]` is detected first person, `poses[1]` is second person, etc
+            * `poses.length` gets the number of people detected
+        * ex:
+            ```js
+            function gotPoses(results) {
+                poses = results;
+                console.log(poses);
+            }
+            ```
+    * MoveNet Keypoints:
+        * `[0] nose`
+        * `[1] left_eye`
+        * `[2] right_eye`
+        * `[3] left_ear`
+        * `[4] right_ear`
+        * `[5] left_shoulder`
+        * `[6] right_shoulder`
+        * `[7] left_elbow`
+        * `[8] right_elbow`
+        * `[9] left_wrist`
+        * `[10] right_wrist`
+        * `[11] left_hip`
+        * `[12] right_hip`
+        * `[13] left_knee`
+        * `[14] right_knee`
+        * `[15] left_ankle`
+        * `[16] right_ankle`
+
+
+
+
+
+
+
 
 
 <!-- ### X/X/XX:

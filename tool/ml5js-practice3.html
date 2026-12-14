@@ -32,7 +32,11 @@
             let poses = []; // Define a variable "poses" to store the detected poses as an array
             let connections = []; // holds the connections
             
-            // Use async so setup can await loading.
+            function preload () {
+                bodyPose = ml5.bodyPose();
+                // bodyPose = ml5.bodyPose("BlazePose"); // swaps model to blazepose
+            }
+
             async function setup() {
                 createCanvas(900, 600);
 
@@ -41,13 +45,12 @@
                 video.size(900, 600);
                 video.hide();
 
-                bodyPose = await ml5.bodyPose();
-                connections = bodyPose.getSkeleton();
                 bodyPose.detectStart(video, gotPoses); // Start detecting poses from the webcam video
+                connections = bodyPose.getSkeleton();
             }
 
             function draw() {
-                background(255);
+                background(0);
                 image(video, 0, 0);
 
                 for (let i = 0; i < poses.length; i++) {
