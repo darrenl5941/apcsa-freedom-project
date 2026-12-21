@@ -34,7 +34,7 @@
         * Ring Finger: `[13] ring_finger_mcp` `[14] ring_finger_pip` `[15] ring_finger_dip` `[16] ring_finger_tip`
         * Pinky: `[17] pinky_mcp` `[18] pinky_pip` `[19] pinky_dip` `[20] pinky_tip`
     * `image`: creates an image on screen (usually used to show the camera)
-    * `createCanvas` (p5.js): use to control the size of the screen displayed (without htis default is `(100, 100)` which does not fit properly)
+    * `createCanvas` (p5.js): use to control the size of the screen displayed (without this default is `(100, 100)` which does not fit properly)
     * Getting position of something on screen (in this example the `index_finger_tip` on a `hand`):
     ```js
     // Check if there is at least one hand detected
@@ -84,7 +84,7 @@
         * **Video Classifying**:
             * **Get Results;**
                 ```js
-                // classifys the video
+                // classifies the video
                 function classifyVideo() {
                     (video, gotResult);
                 }

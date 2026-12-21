@@ -18,7 +18,7 @@ function gotResult(results) {
     stroke(0);
     textSize(18);
 
-    // get what it belives the image is and how confident in it
+    // get what it believes the image is and how confident in it
     label = "Label: " + results[0].label;
     confidence = "Confidence: " + nf(results[0].confidence, 0, 2);
 }
@@ -29,9 +29,9 @@ After that I learned how to [track someone's whole body](https://docs.ml5js.org/
 * `MoveNet` was the simpler one and ran faster / was less resource intensive
     * It could also automatically track multiple people
 * `BlazePose` was more complex with it tracking more points
-    * On some devices it would start to bug out more ofthen and not track properly
+    * On some devices it would start to bug out more often and not track properly
 
-Over the course of practicing `ml5.js` I ened up having multiple issues with it loading properly. One of these issues was with everything loading properly. Often the program would start funning before the database was ready, causing every thing to break. To fix this I had to made a `preload()` function that would make sure everything nessecary was loaded before it started the setup.
+Over the course of practicing `ml5.js` I ended up having multiple issues with it loading properly. One of these issues was with everything loading properly. Often the program would start running before the database was ready, causing everything to break. To fix this I had to make a `preload()` function that would make sure everything necessary was loaded before it started the setup.
 
 Another issue I would have would be the camera stretching on some screens. This issue was caused by some cameras on devices having different aspect ratios. I have not found a solution to this other than changing the aspect ratio, but I know to solve this issue I would need to set the display's `width` and `height` equal to the specific camera's actual ratio.
 
@@ -43,7 +43,7 @@ I have currently been working on the **second** part of the engineering design p
 
 One of the skills that I have learned is **debugging**. While trying to use `ml5.js` I have encountered many bugs which were caused by issues with specific devices and the solutions to these issues were not in the tutorials that I used, so I had to research and learn the solutions on my own. Knowing how to debug on your own is extremely important as when learning by yourself the solutions will not always be clear and will often require you to actually think about solutions.
 
-Another skill that I learned was **how to experiment**. While I was able to find tutorials to learn how to use `ml5.js`, many of the tutorials were slightly outdated or did not account for issues taht I had encountered. Because of this I often had to experiment with the different things that I learned to find the nuances and specific uses or solutions to things. Knowing how to experiment is important as it gives you a better understanding of what you learn. 
+Another skill that I learned was **how to experiment**. While I was able to find tutorials to learn how to use `ml5.js`, many of the tutorials were slightly outdated or did not account for issues that I had encountered. Because of this I often had to experiment with the different things that I learned to find the nuances and specific uses or solutions to things. Knowing how to experiment is important as it gives you a better understanding of what you learn. 
 
 
 
