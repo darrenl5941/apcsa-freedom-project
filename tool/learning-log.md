@@ -86,7 +86,7 @@
                 ```js
                 // classifys the video
                 function classifyVideo() {
-                    classifier.classify(video, gotResult);
+                    (video, gotResult);
                 }
                 ```
 
